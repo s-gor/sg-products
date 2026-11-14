@@ -14,7 +14,7 @@ A family of applications for personal networking, VPN connections and server man
 
 ---
 
-**Навигация:** [Продукты](#продукты) · [SG-Mobile 084 — что нового](#sg-mobile-084--что-нового) · [SG-Client 104 · 0.0.104.0](#sg-client-104--сборка-001040--что-нового) · [SG-Net 003](#003-sg-net-261113-flow4fx1--что-изменилось) · [SG-Net 002](#002-sg-net-261107--flow4-stable) · [Загрузки](#загрузки) · [English](#english-overview)
+**Навигация:** [Продукты](#продукты) · [SG-Mobile 084 — что нового](#sg-mobile-084--что-нового) · [SG-Client 104 · 0.0.104.0](#sg-client-104--сборка-001040--что-нового) · [SG-Net 003](#003-sg-net-261113-flow4fx1--что-изменилось) · [Загрузки](#загрузки) · [English](#english-overview)
 
 ## Продукты
 
@@ -199,43 +199,13 @@ SG-Client интегрирует собственный протокол SG-Net 
 
 **Известное ограничение:** проверяется совместимость формата мобильных подписок с SG-Mobile 085; исправление генератора подписок не включено в этот RUN. Перед массовым обновлением рекомендуется проверить импорт подписки на используемой версии мобильного клиента.
 
-**Порядок чистой установки:** `--prepare` → перезагрузка → `--verify` → `--install`. Перед установкой на действующем сервере рекомендуется сделать резервную копию.
+**Переход с версии 002 на 003:** рекомендуется чистая установка, а не обновление поверх существующей версии. Сначала сохраните необходимые клиентские данные, ключи, сертификаты и настройки во внешнюю резервную копию; затем полностью удалите старую установку и установите 003. Полное удаление может уничтожить эти данные; после него старые подписки и ключи могут потребовать перевыпуска. Удаление выполняется отдельным [деинсталлятором SG-Net](https://storage.googleapis.com/sg-net/SG-Net-COMPLETE-UNINSTALL-261113.run); перед запуском проверьте его инструкции и параметры.
+
+**Порядок чистой установки 003:** подготовка Ubuntu/Debian (обновление пакетов) → перезагрузка → `--verify` → `--install`. Для установщика, содержащего `--prepare`, используйте документированный сценарий подготовки; не запускайте установку до завершения обновления ОС.
 
 **Установщик:** `003-SG-Net-261113-Flow4FX1.run` — [скачать с Google Cloud Storage](https://storage.googleapis.com/sg-net/003-SG-Net-261113-Flow4FX1.run).
 
 Этот репозиторий содержит описание продукта и ссылки; исходники и установочные бинарники здесь не размещаются.
-
----
-
-### 002-SG-Net-261107 — Flow4 Stable
-
-**Новый выпуск SG-Net с обновлённым сетевым ядром Flow4.** Главная задача — удерживать скорость при длительной передаче данных, без прежних резких просадок в середине загрузки или отдачи.
-
-#### Новое ядро и технические изменения
-
-- **Flow4 вместо прежнего механизма Flow3.** Переработано управление потоками и подтверждениями доступного объёма передачи (flow control), чтобы активные соединения не упирались в прежние ограничения.
-- **Адаптивные окна передачи:** максимальное окно одного потока увеличено с 4 до **16 МиБ**, общий бюджет одной сессии — с 16 до **64 МиБ**. При этом действуют ограничения выделения ресурсов, а не бесконтрольное накопление данных в памяти.
-- **Управление по фактически принятому трафику.** Обновления окна выдаются по мере обработки данных получателем, чтобы не создавать лишних очередей и блокировок параллельных потоков.
-- **Согласованная работа сервера и клиента:** обновлённое ядро SG-Net в SG-Client 104 использует **Go 1.27.3** и **quic-go 0.65.0**. Сохранена совместимость с предыдущими механизмами Flow2/Flow3.
-- **Три транспорта без смены архитектуры:** Direct TLS, WSS и H3/QUIC работают с новым ядром Flow4.
-
-#### Результаты практических испытаний
-
-При проверке на реальных соединениях скорость TLS, WSS и H3 удерживалась на протяжении тестов с небольшими колебаниями вместо прежних падений с высоких стартовых значений до 100 Мбит/с и ниже.
-
-| Транспорт | Download | Upload |
-| :--- | ---: | ---: |
-| **TLS** | 248 Мбит/с | 223 Мбит/с |
-| **WSS** | 198 Мбит/с | 139 Мбит/с |
-| **H3 / QUIC** | 161–206 Мбит/с | около 129 Мбит/с |
-
-*Это результаты отдельных тестов, не гарантированная скорость: она зависит от сети и сервера. TLS и WSS прошли эти тесты без обрывов. Для H3 был зафиксирован один случай потери соединения без автоматического восстановления; при повторном тесте разрыва не было.*
-
-**Cascade не входит в сборку 002.** Приоритет — стабильная передача и сохранение работающих транспортов.
-
-**Установщик:** `002-SG-Net-261107.run` (прежняя проверенная основа `SG-F4-RECOVERY.run`, без изменения содержимого; новое имя для публикации).
-
-**Загрузка:** [002-SG-Net-261107.run](https://storage.googleapis.com/sg-net/002-SG-Net-261107.run) (Google Cloud Storage). Исходники и бинарники в репозитории `sg-products` не хранятся.
 
 ---
 
@@ -268,7 +238,6 @@ SG-Panel и SG-Gateway — **разные продукты** с собствен
 | SG-Mobile | Android APK | Прямая ссылка будет добавлена после публикации проверенного APK в Google Cloud Storage |
 | SG-Client | Windows Portable ZIP | Прямая ссылка будет добавлена после публикации |
 | SG-Net 003-SG-Net-261113 · Flow4FX1 | Linux AMD64 RUN | [Скачать RUN](https://storage.googleapis.com/sg-net/003-SG-Net-261113-Flow4FX1.run) |
-| SG-Net 002-SG-Net-261107 · Flow4 Stable | Linux AMD64 RUN | [Скачать RUN](https://storage.googleapis.com/sg-net/002-SG-Net-261107.run) |
 | SG-Gateway | Linux RUN | Прямая ссылка будет добавлена после публикации |
 | SG-Panel | Серверный установщик | Прямая ссылка будет добавлена после публикации |
 
@@ -284,8 +253,7 @@ SG-Panel и SG-Gateway — **разные продукты** с собствен
 
 - **SG-Mobile (Android):** a multi-core VPN client with Shadowsocks, Outline prefix support and SG-Net TLS/WSS/H3. The highlighted release is **084 FIX6**, with refreshed Xray, sing-box, Mihomo and Mieru cores.
 - **SG-Client 104 (Windows):** a portable multi-core VPN/proxy client with updated Xray 26.10.29, sing-box 1.14.4, Mihomo 1.19.33, AmneziaWG 3.1, and integrated SG-Net TLS/WSS/H3/Auto, subscriptions, TUN, routing, GeoIP country flags, and diagnostics.
-- **SG-Net 003-SG-Net-261113 (Flow4FX1):** GOLDEN UI65 visual consistency and theme fixes, preserved Flow4 FIX1 transport core, and refreshed Linux AMD64 installer with mandatory OS preparation and reboot; mobile subscription compatibility remains under review.
-- **SG-Net 002-SG-Net-261107 (Flow4 Stable):** updated native Go flow-control core, adaptive 16 MiB per-stream window and 64 MiB session budget, with stable throughput on TLS, WSS and H3/QUIC in field tests. Cascade is not included; download link to follow GCS verification.
+- **SG-Net 003-SG-Net-261113 (Flow4FX1):** GOLDEN UI65 visual consistency and theme fixes, improved Flow4 FIX1 transport core relative to 002, and refreshed Linux AMD64 installer with mandatory OS preparation and reboot. Clean install is recommended when migrating from 002; mobile subscription compatibility remains under review.
 - **SG-Gateway:** a Linux VPN server management panel.
 - **SG-Panel:** a separate Xray-focused Linux control panel with multi-transport management.
 
