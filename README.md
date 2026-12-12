@@ -14,7 +14,7 @@ A family of applications for personal networking, VPN connections and server man
 
 ---
 
-**Навигация:** [Продукты](#продукты) · [SG-Mobile 084 — что нового](#sg-mobile-084--что-нового) · [SG-Client 104 · 0.0.104.0](#sg-client-104--сборка-001040--что-нового) · [SG-Net 003](#003-sg-net-261113-flow4fx1--что-изменилось) · [Загрузки](#загрузки) · [English](#english-overview)
+**Навигация:** [Продукты](#продукты) · [SG-Mobile 087](#sg-mobile-087--12122026) · [История 084](#sg-mobile-084--что-нового) · [SG-Client 104 · 0.0.104.0](#sg-client-104--сборка-001040--что-нового) · [SG-Net 003](#003-sg-net-261113-flow4fx1--что-изменилось) · [Загрузки](#загрузки) · [English](#english-overview)
 
 ## Продукты
 
@@ -35,6 +35,31 @@ A family of applications for personal networking, VPN connections and server man
 **Android · ARM64 · VPN / SOCKS5 · Multi-core**
 
 SG-Mobile — Android-приложение для подключения к собственным и сторонним VPN- и proxy-серверам. Приложение объединяет разные протоколы и сетевые ядра в одном интерфейсе: импорт профилей, подписки, управление подключением, DNS, маршрутизацию и диагностику.
+
+### SG-Mobile 087 — 12.12.2026
+
+**Файл:** `SG-Mobile-087-261212.apk`  
+**Версия приложения:** `0.0.114-087-DEV3-FIX4` · `versionCode 226`  
+**Совместимость:** Android 8.0+, ARM64 (`arm64-v8a`)
+
+- Встроены SG-GeoFiles Hybrid — единая пара GeoIP/GeoSite для SG-Mobile и SG-Gateway, доступная без скачивания. Добавлены просмотр, поиск и проверка категорий, локальное восстановление встроенного набора, проверка и откат.
+- Routing организован в разделы Smart, Rules и GeoFiles. Оптимизировано повторное чтение геобаз; сохранена безопасная обработка отсутствующих категорий.
+- Улучшена совместимость с доменными и IPv6-подписками SG-Gateway, включая NaiveProxy с отдельным TLS SNI.
+- Разделена диагностика IPv6 IN (адрес подключения к серверу и успешная проверка профиля) и IPv6 OUT (доступность исходящего IPv6 через активный профиль). Отсутствие IPv6 OUT само по себе не означает утечку.
+- Упрощена страница защиты от утечек: Авто / Только IPv4, проверка IPv4, IPv6 и DNS; сохранены существующие настройки Android VPN.
+- Улучшена компоновка кнопок GeoFiles и адаптация интерфейса к узким экранам и увеличенному шрифту.
+- Основа — стабильная архитектура линии 085. Сохранены профили, подписки и совместимость подписи приложения.
+
+**Сетевые компоненты:** Xray 26.11.9, sing-box 1.14.8 (Naive/Cronet), Mihomo 1.19.34, Mieru 3.40.0, Hysteria2 2.14.0, AmneziaWG 3.1.20260828-sg.
+
+**Установка:** поверх установленного SG-Mobile с той же подписью; не удаляйте приложение перед обновлением. Проверены версия APK, оригинальный сертификат, подпись APK Signature Scheme v2, целостность ZIP и встроенные SG-GeoFiles. Полная матрица реальных подключений зависит от сети и сервера.
+
+**SHA-256 APK:**  
+`239839775fe9c8530b81fbe6d892fe67fa087ae19ce6875fb2d97f55910902ac`
+
+Прямая ссылка появится в разделе «Загрузки» после размещения APK в хранилище.
+
+---
 
 ### SG-Mobile 084 — что нового
 
@@ -233,7 +258,7 @@ SG-Panel и SG-Gateway — **разные продукты** с собствен
 
 | Продукт | Формат | Загрузка |
 | :--- | :--- | :--- |
-| SG-Mobile | Android APK | Прямая ссылка будет добавлена после публикации проверенного APK в Google Cloud Storage |
+| SG-Mobile | Android APK | SG-Mobile-087-261212.apk — проверен, ожидает размещения в Google Cloud Storage |
 | SG-Client | Windows Portable ZIP | Прямая ссылка будет добавлена после публикации |
 | SG-Net 003-SG-Net-261113 · Flow4FX1 | Linux AMD64 RUN | [Скачать RUN](https://storage.googleapis.com/sg-net/003-SG-Net-261113-Flow4FX1.run) |
 | SG-Gateway | Linux RUN | Прямая ссылка будет добавлена после публикации |
@@ -249,7 +274,7 @@ SG-Panel и SG-Gateway — **разные продукты** с собствен
 
 **SG — Security Groups** is a family of networking applications and server management tools.
 
-- **SG-Mobile (Android):** a multi-core VPN client with Shadowsocks, Outline prefix support and SG-Net TLS/WSS/H3. The highlighted release is **084 FIX6**, with refreshed Xray, sing-box, Mihomo and Mieru cores.
+- **SG-Mobile (Android):** a multi-core VPN client with Shadowsocks, Outline prefix support and SG-Net TLS/WSS/H3. The new release is **087 (2026-12-12)**, with bundled SG-GeoFiles Hybrid, reorganized routing, separate IPv6 IN/OUT diagnostics and refreshed network cores.
 - **SG-Client 104 (Windows):** a portable multi-core VPN/proxy client with updated Xray 26.10.29, sing-box 1.14.4, Mihomo 1.19.33, AmneziaWG 3.1, and integrated SG-Net TLS/WSS/H3/Auto, subscriptions, TUN, routing, GeoIP country flags, and diagnostics.
 - **SG-Net 003-SG-Net-261113 (Flow4FX1):** GOLDEN UI65 visual consistency and theme fixes, improved Flow4 FIX1 transport core relative to 002, and refreshed Linux AMD64 installer with mandatory OS preparation and reboot. Clean install is recommended when migrating from 002; mobile subscription compatibility remains under review.
 - **SG-Gateway:** a Linux VPN server management panel.
